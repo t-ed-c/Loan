@@ -41,7 +41,7 @@
     } while ($exists > 0);
 
     $stmt = $conn->prepare("INSERT INTO `loan` (`ref_no`, `ltype_id`, `borrower_id`, `purpose`, `amount`, `lplan_id`, `date_created`) VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("siisiis", $ref_no, $ltype_id, $borrower_id, $purpose, $loan_amount, $lplan_id, $date_created);
+    $stmt->bind_param("iiisdis", $ref_no, $ltype_id, $borrower_id, $purpose, $loan_amount, $lplan_id, $date_created);
 
     if ($stmt->execute()) {
         $new_loan_id = $conn->insert_id;

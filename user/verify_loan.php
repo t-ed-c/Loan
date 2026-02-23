@@ -14,6 +14,7 @@ if (!isset($_SESSION['borrower_id'])) {
     exit();
 }
 
+$conn        = new mysqli(db_host, db_user, db_pass, db_name);
 $borrower_id = intval($_SESSION['borrower_id']);
 $ltype_id    = isset($_POST['ltype_id'])    ? intval($_POST['ltype_id'])    : 0;
 $lplan_id    = isset($_POST['lplan_id'])    ? intval($_POST['lplan_id'])    : 0;

@@ -79,7 +79,7 @@ if ($type === 'withdraw') {
     // Record withdrawal
     $wtype = 'withdraw';
     $stmt2 = $conn->prepare("INSERT INTO `mpesa_transactions` (`loan_id`,`borrower_id`,`phone`,`amount`,`type`,`mpesa_code`) VALUES (?,?,?,?,?,?)");
-    $stmt2->bind_param("iidsss", $loan_id, $borrower_id, $phone, $amount, $wtype, $mpesa_code);
+    $stmt2->bind_param("iisdss", $loan_id, $borrower_id, $phone, $amount, $wtype, $mpesa_code);
     $stmt2->execute();
     $stmt2->close();
     $conn->close();
@@ -134,7 +134,7 @@ if ($type === 'withdraw') {
     // Record M-Pesa transaction log
     $ptype = 'pay';
     $mstmt = $conn->prepare("INSERT INTO `mpesa_transactions` (`loan_id`,`borrower_id`,`phone`,`amount`,`type`,`mpesa_code`) VALUES (?,?,?,?,?,?)");
-    $mstmt->bind_param("iidsss", $loan_id, $borrower_id, $phone, $amount, $ptype, $mpesa_code);
+    $mstmt->bind_param("iisdss", $loan_id, $borrower_id, $phone, $amount, $ptype, $mpesa_code);
     $mstmt->execute();
     $mstmt->close();
 

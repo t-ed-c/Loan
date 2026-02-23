@@ -3,6 +3,7 @@
     require_once 'session.php';
     require_once '../config.php';
 
+    $conn = new mysqli(db_host, db_user, db_pass, db_name);
     $borrower_id = $_SESSION['borrower_id'];
     $full_name   = $_SESSION['borrower_firstname'] . ' ' . $_SESSION['borrower_lastname'];
 
